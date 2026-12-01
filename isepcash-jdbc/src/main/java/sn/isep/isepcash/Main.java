@@ -25,11 +25,14 @@ public class Main {
         gc.ajouter(new Compte("761010101", "Ibrahima Ndiaye", "STD", 0));
         gc.ajouter(new Compte("751112222", "Khady Ba", "PRM", 0));
 
-        System.out.println("Depot sur 761010101 : " + gc.deposer("761010101", 50000) + " ligne(s)");
-        System.out.println("Depot sur 700000000 : " + gc.deposer("700000000", 50000) + " ligne(s)");
-        System.out.println("Nouveau titulaire : "
-                + gc.changerTitulaire("701234500", "Fatou Sarr Diallo") + " ligne(s)");
-        System.out.println("Bonus PRM : " + gc.bonusParType("PRM", 1000) + " ligne(s)");
+        gc.deposer("761010101", 50000);
+        gc.changerTitulaire("701234500", "Fatou Sarr Diallo");
+        gc.bonusParType("PRM", 1000);
+
+        System.out.println("Suppression 751112222 : " + gc.supprimer("751112222") + " ligne(s)");
+        System.out.println("Suppression 751112222 : " + gc.supprimer("751112222") + " ligne(s)");
+        gc.deposer("701234500", -15000);
+        System.out.println("Soldes nuls supprimes : " + gc.supprimerSoldesNuls());
 
         gc.lister().forEach(System.out::println);
 
