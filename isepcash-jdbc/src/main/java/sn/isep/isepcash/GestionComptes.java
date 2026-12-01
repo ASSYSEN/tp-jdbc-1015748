@@ -22,7 +22,7 @@ public class GestionComptes {
     }
 
     public void creerTable() throws SQLException {
-        // executer("DROP TABLE IF EXISTS compte");
+        executer("DROP TABLE IF EXISTS compte");
         executer("CREATE TABLE compte ("
                 + "numero VARCHAR(9) PRIMARY KEY, "
                 + "titulaire VARCHAR(80) NOT NULL, "
@@ -41,4 +41,11 @@ public class GestionComptes {
         }
         return resultat;
     }
+
+    public boolean ajouter(Compte c) throws SQLException {
+    String sql = "INSERT INTO compte (numero, titulaire, type, solde) VALUES ('"
+            + c.getNumero() + "', '" + c.getTitulaire() + "', '" + c.getType()
+            + "', " + c.getSolde() + ")";
+    return executer(sql) == 1;
+}
 }
